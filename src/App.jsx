@@ -255,7 +255,7 @@ function App() {
     console.log("Sending data:", formData);
     
     try {
-      const res = await fetch("http://localhost:9000/api/generate-backend", {
+      const res = await fetch("https://java-backend-generator-backend.onrender.com/api/generate-backend", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
