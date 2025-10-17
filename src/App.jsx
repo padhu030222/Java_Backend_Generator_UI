@@ -238,42 +238,87 @@ function App() {
   //   }
   // };
 
-  const handleSubmit = async () => {
-    const formData = {
-        architecture: form.architecture,
-        projectName: form.projectName,
-        group: form.group,
-        artifact: form.artifact,
-        packageName: form.packageName,
-        dbName: form.dbName,
-        dbUser: form.dbUser,
-        dbPassword: form.dbPassword,
-        name: form.name,
-        savePath: form.savePath || "C:/temp" // Provide default path
-    };
+//   const handleSubmit = async () => {
+//     const formData = {
+//         architecture: form.architecture,
+//         projectName: form.projectName,
+//         group: form.group,
+//         artifact: form.artifact,
+//         packageName: form.packageName,
+//         dbName: form.dbName,
+//         dbUser: form.dbUser,
+//         dbPassword: form.dbPassword,
+//         name: form.name,
+//         savePath: form.savePath || "C:/temp" // Provide default path
+//     };
     
-    console.log("Sending data:", formData);
+//     console.log("Sending data:", formData);
     
-    try {
-      const res = await fetch("https://java-backend-generator-backend.onrender.com/api/generate-backend", {
+//     try {
+//       // const res = await fetch("http://localhost:9000/api/generate-backend", {
+//         const res = await fetch("https://java-backend-generator-backend.onrender.com/api/generate-backend", {
+//         method: "POST",
+//         headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify(formData)
+//       });
+      
+//       const data = await res.json();
+//       console.log("Response:", data);
+      
+//       if (data.success) {
+//         alert("Project generated successfully at: " + data.generatedPath);
+//       } else {
+//         alert("Failed: " + data.message);
+//       }
+//     } catch (err) {
+//       console.error("Error:", err);
+//       alert("Error generating project: " + err.message);
+//     }
+// };
+
+const handleSubmit = async () => {
+  const formData = {
+    architecture: form.architecture,
+    projectName: form.projectName,
+    group: form.group,
+    artifact: form.artifact,
+    packageName: form.packageName,
+    dbName: form.dbName,
+    dbUser: form.dbUser,
+    dbPassword: form.dbPassword,
+    name: form.name,
+    savePath: form.savePath || "C:/temp" // only used locally
+  };
+
+  console.log("Sending data:", formData);
+
+  try {
+    const res = await fetch(
+      "https://java-backend-generator-backend.onrender.com/api/generate-backend",
+      {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
-      });
-      
-      const data = await res.json();
-      console.log("Response:", data);
-      
-      if (data.success) {
-        alert("Project generated successfully at: " + data.generatedPath);
-      } else {
-        alert("Failed: " + data.message);
       }
-    } catch (err) {
-      console.error("Error:", err);
-      alert("Error generating project: " + err.message);
-    }
+    );
+
+    // Handle ZIP as Blob
+    const blob = await res.blob();
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${form.projectName}.zip`; // use project name as filename
+    a.click();
+    window.URL.revokeObjectURL(url);
+
+    alert("Project downloaded successfully!");
+
+  } catch (err) {
+    console.error("Error:", err);
+    alert("Error generating project: " + err.message);
+  }
 };
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-6 flex items-center justify-center">
